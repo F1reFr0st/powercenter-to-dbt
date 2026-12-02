@@ -1,0 +1,7 @@
+name: "pc2dbt_output"
+version: "1.0.0"
+config-version: 2
+profile: "pc2dbt_output"
+model-paths: ["models"]
+vars:
+  run_date: "2025-12-31 00:00:00"

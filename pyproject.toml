@@ -1,0 +1,39 @@
+[project]
+name = "pc2dbt"
+version = "0.1.0"
+description = "Convert Informatica PowerCenter mapping XML exports into dbt models"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+pc2dbt = "pc2dbt.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "duckdb>=1.1",
+    "dbt-core>=1.8",
+    "dbt-duckdb>=1.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pc2dbt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "e2e: runs the generated dbt project against DuckDB (slow, needs seed data)",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

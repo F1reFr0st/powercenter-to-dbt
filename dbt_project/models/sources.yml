@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: raw_customers
+        columns:
+          - name: "id"
+          - name: "name"
+      - name: raw_items
+        columns:
+          - name: "id"
+          - name: "order_id"
+          - name: "sku"
+      - name: raw_orders
+        columns:
+          - name: "id"
+          - name: "customer"
+          - name: "ordered_at"
+          - name: "store_id"
+          - name: "subtotal"
+          - name: "tax_paid"
+          - name: "order_total"
+      - name: raw_products
+        columns:
+          - name: "sku"
+          - name: "name"
+          - name: "type"
+          - name: "price"
+          - name: "description"
+      - name: raw_stores
+        columns:
+          - name: "id"
+          - name: "name"
+          - name: "opened_at"
+          - name: "tax_rate"
+      - name: raw_supplies
+        columns:
+          - name: "id"
+          - name: "name"
+          - name: "cost"
+          - name: "perishable"
+          - name: "sku"

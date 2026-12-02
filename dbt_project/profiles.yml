@@ -1,0 +1,7 @@
+pc2dbt_output:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "pc2dbt_output.duckdb"
+      threads: 1

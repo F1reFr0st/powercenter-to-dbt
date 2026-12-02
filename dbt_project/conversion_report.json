@@ -1,0 +1,1439 @@
+{
+  "summary": {
+    "models": 16,
+    "error": 0,
+    "warning": 31,
+    "info": 83
+  },
+  "models": [
+    {
+      "name": "stg_customers",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_CUSTOMERS (Source Qualifier)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_customers"
+      ],
+      "issues": []
+    },
+    {
+      "name": "stg_locations",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_STORES (Source Qualifier)",
+        "EXP_LOCATIONS (Expression)",
+        "SRT_LOC_BEFORE (Sorter)",
+        "RTR_REGION (Router)",
+        "SRT_APAC (Sorter)",
+        "EXP_APAC_RENAME_TRANS (Expression)",
+        "SRT_EMEA (Sorter)",
+        "EXP_EMEA_RENAME_TRANS (Expression)",
+        "SRT_AMER (Sorter)",
+        "EXP_AMER_RENAME_TRANS (Expression)",
+        "UN_REGIONS (Union)",
+        "SRT_LOC_AFTER (Sorter)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_stores"
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "PORT_DEFAULT_IGNORED",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "EXP_LOCATIONS",
+          "port": "TAX_RATE",
+          "message": "default value \"ERROR('Transformation Error')\" of the input port is not applied to NULLs",
+          "model": "stg_locations"
+        }
+      ]
+    },
+    {
+      "name": "stg_orders",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_ORDERS (Source Qualifier)",
+        "EXP_ORDERS (Expression)",
+        "SRT_ORDERS (Sorter)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_orders"
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "EXP_ORDERS",
+          "port": "ORDER_TOTAL_CENTS",
+          "message": "decimal scale 0 is computed from ORDER_TOTAL_IN (decimal, scale 2); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "stg_orders"
+        },
+        {
+          "level": "warning",
+          "code": "TWO_DIGIT_YEAR",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "EXP_ORDERS",
+          "port": "ORDERED_AT_DAY",
+          "message": "TO_CHAR: two-digit year in 'DD-MM-YY'; century rules differ",
+          "model": "stg_orders"
+        },
+        {
+          "level": "warning",
+          "code": "TWO_DIGIT_YEAR",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "EXP_ORDERS",
+          "port": "ORDERED_AT_DAY",
+          "message": "TO_DATE: two-digit year in 'DD-MM-YY'; century rules differ",
+          "model": "stg_orders"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "stg_orders"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_ORDERS",
+          "port": "ORDER_TOTAL",
+          "message": "connectors from SRT_ORDERS form a cycle of names: ORDER_TOTAL -> ORDER_TOTAL_CENTS -> ORDER_TOTAL (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "stg_orders"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_ORDERS",
+          "port": "SUBTOTAL",
+          "message": "connectors from SRT_ORDERS form a cycle of names: SUBTOTAL -> SUBTOTAL_CENTS -> SUBTOTAL (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "stg_orders"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_ORDERS",
+          "port": "TAX_PAID",
+          "message": "connectors from SRT_ORDERS form a cycle of names: TAX_PAID -> TAX_PAID_CENTS -> TAX_PAID (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "stg_orders"
+        }
+      ]
+    },
+    {
+      "name": "stg_order_items",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_ITEMS (Source Qualifier)",
+        "EXP_ORDER_ITEMS (Expression)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_items"
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "PORT_DEFAULT_IGNORED",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "EXP_ORDER_ITEMS",
+          "port": "ORDER_ID",
+          "message": "default value \"ERROR('Transformation Error')\" of the input port is not applied to NULLs",
+          "model": "stg_order_items"
+        }
+      ]
+    },
+    {
+      "name": "stg_products",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_PRODUCTS (Source Qualifier)",
+        "EXP_PRODUCTS (Expression)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_products"
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "stg_products"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_PRODUCTS",
+          "port": "PRODUCT_PRICE",
+          "message": "connectors from EXP_PRODUCTS form a cycle of names: PRODUCT_PRICE -> PRODUCT_PRICE_CENTS -> PRODUCT_PRICE (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "stg_products"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_PRODUCTS",
+          "port": "PRODUCT_PRICE",
+          "message": "decimal scale 2 receives EXP_PRODUCTS.PRODUCT_PRICE_CENTS (double, scale 0); the target cast rounds it",
+          "model": "stg_products"
+        }
+      ]
+    },
+    {
+      "name": "stg_supplies",
+      "mapping": "m_FL_JS_STAGING_FULL",
+      "transformations": [
+        "SQ_RAW_SUPPLIES (Source Qualifier)",
+        "SQ_RAW_PRODUCTS1 (Source Qualifier)",
+        "JNR_SUPPLIES_PRODUCTS (Joiner)",
+        "EXP_SUPPLIES (Expression)"
+      ],
+      "refs": [],
+      "sources": [
+        "raw.raw_supplies",
+        "raw.raw_products"
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "stg_supplies"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_SUPPLIES",
+          "port": "SUPPLY_COST_CENTS",
+          "message": "decimal scale 2 receives EXP_SUPPLIES.SUPPLY_COST_CENTS (double, scale 0); the target cast rounds it",
+          "model": "stg_supplies"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_STAGING_FULL",
+          "transformation": "STG_SUPPLIES",
+          "port": "SUPPLY_COST",
+          "message": "decimal scale 2 receives EXP_SUPPLIES.SUPPLY_COST (double, scale 0); the target cast rounds it",
+          "model": "stg_supplies"
+        }
+      ]
+    },
+    {
+      "name": "customer_360",
+      "mapping": "m_FL_JS_MARTS_ENRICHED",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "JNR_ADD_CUSTOMERS (Joiner)",
+        "SQ_STG_LOCATIONS (Source Qualifier)",
+        "JNR_ADD_LOCATIONS (Joiner)",
+        "SQ_STG_SUPPLIES (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLIES (Joiner)",
+        "EXP_ITEM_CALCULATIONS (Expression)",
+        "SRT_ORDER_ID (Sorter)",
+        "AGG_ITEMS_BY_ORDER (Aggregator)",
+        "SQ_STG_ORDERS1 (Source Qualifier)",
+        "JNR_ORDERS_ITEMS_AGG (Joiner)",
+        "EXP_ORDER_FINANCIALS (Expression)",
+        "SRT_FOR_CUSTOMER_SEQ (Sorter)",
+        "EXP_CUSTOMER_ORDER_NUM (Expression)",
+        "SRT_BEFORE_ROUTER (Sorter)",
+        "RTR_ORDER_VALUE_BAND (Router)",
+        "EXP_HIGH_BAND (Expression)",
+        "EXP_STD_BAND (Expression)",
+        "UN_ORDER_BANDS (Union)",
+        "AGGTRANS (Aggregator)",
+        "SQ_STG_CUSTOMERS1 (Source Qualifier)",
+        "JNR_CUSTOMERS (Joiner)",
+        "EXP_CUSTOMER_METRICS (Expression)",
+        "EXP_RECENCY1 (Expression)",
+        "EXP_RECENCY2 (Expression)",
+        "EXP_RFM_SCORES (Expression)",
+        "EXP_RFM_SEGMENT (Expression)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_customers",
+        "stg_locations",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_customers (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATIONS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations (detail) are kept; rows of jnr_add_customers (master) without a match are dropped",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_SUPPLIES",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_locations (master) without a match are dropped",
+          "model": "customer_360"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TAX_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TOTAL_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_ORDER_ID",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ORDERS_ITEMS_AGG",
+          "port": "",
+          "message": "left join: all rows of agg_items_by_order (detail) are kept; rows of sq_stg_orders1 (master) without a match are dropped",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "EFFECTIVE_TAX_RATE",
+          "message": "decimal scale 4 is computed from SUBTOTAL (double, scale 0), TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_ITEM_LINES",
+          "message": "decimal scale 0 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_SHARE_OF_LINES",
+          "message": "decimal scale 4 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_FOR_CUSTOMER_SEQ",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "customer_360"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "v_ORDER_SEQUENCE",
+          "message": "v_PREV_CUSTOMER_ID is assigned before v_ORDER_SEQUENCE reads it, so it holds the current row's value, not the previous row's; comparing it with CUSTOMER_ID is always true or NULL. Translated literally.",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "ORDERING_TIES",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "",
+          "message": "state between rows follows the upstream Sorter keys; if they are not unique, the order among ties is arbitrary in PowerCenter and in SQL, and the window functions may break ties differently from each other",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of aggtrans (detail) are kept; rows of sq_stg_customers1 (master) without a match are dropped",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "DATE_DIFF_SEMANTICS",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_RECENCY1",
+          "port": "v_RECENCY_DAYS",
+          "message": "DATE_DIFF returns a fractional number in PowerCenter; the SQL counts whole unit boundaries",
+          "model": "customer_360"
+        },
+        {
+          "level": "info",
+          "code": "DATE_DIFF_SEMANTICS",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_RECENCY2",
+          "port": "v_RECENCY_FINAL",
+          "message": "DATE_DIFF returns a fractional number in PowerCenter; the SQL counts whole unit boundaries",
+          "model": "customer_360"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "CUSTOMER_360",
+          "port": "LIFETIME_SPEND",
+          "message": "connectors from EXP_RFM_SEGMENT form a cycle of names: LIFETIME_SPEND -> LIFETIME_SPEND_PRETAX -> LIFETIME_TAX_PAID -> LIFETIME_SPEND (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "customer_360"
+        }
+      ]
+    },
+    {
+      "name": "order_financials",
+      "mapping": "m_FL_JS_MARTS_ENRICHED",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "JNR_ADD_CUSTOMERS (Joiner)",
+        "SQ_STG_LOCATIONS (Source Qualifier)",
+        "JNR_ADD_LOCATIONS (Joiner)",
+        "SQ_STG_SUPPLIES (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLIES (Joiner)",
+        "EXP_ITEM_CALCULATIONS (Expression)",
+        "SRT_ORDER_ID (Sorter)",
+        "AGG_ITEMS_BY_ORDER (Aggregator)",
+        "SQ_STG_ORDERS1 (Source Qualifier)",
+        "JNR_ORDERS_ITEMS_AGG (Joiner)",
+        "EXP_ORDER_FINANCIALS (Expression)",
+        "SRT_FOR_CUSTOMER_SEQ (Sorter)",
+        "EXP_CUSTOMER_ORDER_NUM (Expression)",
+        "SRT_BEFORE_ROUTER (Sorter)",
+        "RTR_ORDER_VALUE_BAND (Router)",
+        "EXP_HIGH_BAND (Expression)",
+        "EXP_STD_BAND (Expression)",
+        "UN_ORDER_BANDS (Union)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_customers",
+        "stg_locations",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_customers (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATIONS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations (detail) are kept; rows of jnr_add_customers (master) without a match are dropped",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_SUPPLIES",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_locations (master) without a match are dropped",
+          "model": "order_financials"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TAX_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TOTAL_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_ORDER_ID",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ORDERS_ITEMS_AGG",
+          "port": "",
+          "message": "left join: all rows of agg_items_by_order (detail) are kept; rows of sq_stg_orders1 (master) without a match are dropped",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "EFFECTIVE_TAX_RATE",
+          "message": "decimal scale 4 is computed from SUBTOTAL (double, scale 0), TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_ITEM_LINES",
+          "message": "decimal scale 0 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_SHARE_OF_LINES",
+          "message": "decimal scale 4 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_FOR_CUSTOMER_SEQ",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "order_financials"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "v_ORDER_SEQUENCE",
+          "message": "v_PREV_CUSTOMER_ID is assigned before v_ORDER_SEQUENCE reads it, so it holds the current row's value, not the previous row's; comparing it with CUSTOMER_ID is always true or NULL. Translated literally.",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "ORDERING_TIES",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "",
+          "message": "state between rows follows the upstream Sorter keys; if they are not unique, the order among ties is arbitrary in PowerCenter and in SQL, and the window functions may break ties differently from each other",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_financials"
+        }
+      ]
+    },
+    {
+      "name": "order_item_enriched",
+      "mapping": "m_FL_JS_MARTS_ENRICHED",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "JNR_ADD_CUSTOMERS (Joiner)",
+        "SQ_STG_LOCATIONS (Source Qualifier)",
+        "JNR_ADD_LOCATIONS (Joiner)",
+        "SQ_STG_SUPPLIES (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLIES (Joiner)",
+        "EXP_ITEM_CALCULATIONS (Expression)",
+        "SRT_ORDER_ID (Sorter)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_customers",
+        "stg_locations",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_customers (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATIONS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations (detail) are kept; rows of jnr_add_customers (master) without a match are dropped",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_SUPPLIES",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_locations (master) without a match are dropped",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TAX_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TOTAL_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "order_item_enriched"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_ORDER_ID",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "order_item_enriched"
+        }
+      ]
+    },
+    {
+      "name": "product_daily_performance",
+      "mapping": "m_FL_JS_MARTS_ENRICHED",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "JNR_ADD_CUSTOMERS (Joiner)",
+        "SQ_STG_LOCATIONS (Source Qualifier)",
+        "JNR_ADD_LOCATIONS (Joiner)",
+        "SQ_STG_SUPPLIES (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLIES (Joiner)",
+        "EXP_ITEM_CALCULATIONS (Expression)",
+        "SRT_ORDER_ID (Sorter)",
+        "SRT_BEFORE_AGG_PDP (Sorter)",
+        "AGG_BY_PRODUCT_DAY (Aggregator)",
+        "EXP_PRODUCT_METRICS (Expression)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_customers",
+        "stg_locations",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_customers (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATIONS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations (detail) are kept; rows of jnr_add_customers (master) without a match are dropped",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_SUPPLIES",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_locations (master) without a match are dropped",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TAX_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TOTAL_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_ORDER_ID",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "warning",
+          "code": "CROSSED_CONNECTORS",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "PRODUCT_DAILY_PERFORMANCE",
+          "port": "MARGIN_PCT",
+          "message": "connectors from EXP_PRODUCT_METRICS form a cycle of names: MARGIN_PCT -> PERISHABLE_SALES_FLAG -> MARGIN_PCT (each port feeds the next column). They look swapped. Translated literally.",
+          "model": "product_daily_performance"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "PRODUCT_DAILY_PERFORMANCE",
+          "port": "PERISHABLE_SALES_FLAG",
+          "message": "decimal scale 0 receives EXP_PRODUCT_METRICS.MARGIN_PCT (decimal, scale 4); the target cast rounds it",
+          "model": "product_daily_performance"
+        }
+      ]
+    },
+    {
+      "name": "store_daily_kpis",
+      "mapping": "m_FL_JS_MARTS_ENRICHED",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "JNR_ADD_CUSTOMERS (Joiner)",
+        "SQ_STG_LOCATIONS (Source Qualifier)",
+        "JNR_ADD_LOCATIONS (Joiner)",
+        "SQ_STG_SUPPLIES (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLIES (Joiner)",
+        "EXP_ITEM_CALCULATIONS (Expression)",
+        "SRT_ORDER_ID (Sorter)",
+        "AGG_ITEMS_BY_ORDER (Aggregator)",
+        "SQ_STG_ORDERS1 (Source Qualifier)",
+        "JNR_ORDERS_ITEMS_AGG (Joiner)",
+        "EXP_ORDER_FINANCIALS (Expression)",
+        "SRT_FOR_CUSTOMER_SEQ (Sorter)",
+        "EXP_CUSTOMER_ORDER_NUM (Expression)",
+        "SRT_BEFORE_ROUTER (Sorter)",
+        "RTR_ORDER_VALUE_BAND (Router)",
+        "EXP_HIGH_BAND (Expression)",
+        "EXP_STD_BAND (Expression)",
+        "UN_ORDER_BANDS (Union)",
+        "SRT_BEFORE_AGG (Sorter)",
+        "SRT_FOR_DISTINCT_CUSTOMER (Sorter)",
+        "EXP_MARK_FIRST_CUSTOMER (Expression)",
+        "AGG_BY_LOCATION_DAY (Aggregator)",
+        "EXP_STORE_KPIS (Expression)",
+        "SQ_STG_LOCATIONS1 (Source Qualifier)",
+        "JNR_ADD_LOCATION_INFO (Joiner)",
+        "FIL_LOCS (Filter)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_customers",
+        "stg_locations",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_CUSTOMERS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_customers (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATIONS",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations (detail) are kept; rows of jnr_add_customers (master) without a match are dropped",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_SUPPLIES",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_locations (master) without a match are dropped",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TAX_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ITEM_CALCULATIONS",
+          "port": "ITEM_TOTAL_ESTIMATE",
+          "message": "decimal scale 2 is computed from v_TAX_RATE_CL (decimal, scale 4); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_ORDER_ID",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ORDERS_ITEMS_AGG",
+          "port": "",
+          "message": "left join: all rows of agg_items_by_order (detail) are kept; rows of sq_stg_orders1 (master) without a match are dropped",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "EFFECTIVE_TAX_RATE",
+          "message": "decimal scale 4 is computed from SUBTOTAL (double, scale 0), TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_ITEM_LINES",
+          "message": "decimal scale 0 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_ORDER_FINANCIALS",
+          "port": "DRINK_SHARE_OF_LINES",
+          "message": "decimal scale 4 is computed from v_DRINK_ITEM_LINES_CL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_FOR_CUSTOMER_SEQ",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "v_ORDER_SEQUENCE",
+          "message": "v_PREV_CUSTOMER_ID is assigned before v_ORDER_SEQUENCE reads it, so it holds the current row's value, not the previous row's; comparing it with CUSTOMER_ID is always true or NULL. Translated literally.",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "ORDERING_TIES",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "",
+          "message": "state between rows follows the upstream Sorter keys; if they are not unique, the order among ties is arbitrary in PowerCenter and in SQL, and the window functions may break ties differently from each other",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID2",
+          "message": "decimal scale 2 receives EXP_HIGH_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_SUBTOTAL3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "UN_ORDER_BANDS",
+          "port": "ORDER_TAX_PAID3",
+          "message": "decimal scale 2 receives EXP_STD_BAND.ORDER_TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "SRT_FOR_DISTINCT_CUSTOMER",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_MARK_FIRST_CUSTOMER",
+          "port": "v_IS_FIRST_CUSTOMER",
+          "message": "v_PREV_LOCATION is assigned before v_IS_FIRST_CUSTOMER reads it, so it holds the current row's value, not the previous row's; comparing it with LOCATION_ID is always true or NULL. Translated literally.",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_MARK_FIRST_CUSTOMER",
+          "port": "v_IS_FIRST_CUSTOMER",
+          "message": "v_PREV_DAY is assigned before v_IS_FIRST_CUSTOMER reads it, so it holds the current row's value, not the previous row's; comparing it with ORDERED_AT_DAY is always true or NULL. Translated literally.",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "EXP_MARK_FIRST_CUSTOMER",
+          "port": "v_IS_FIRST_CUSTOMER",
+          "message": "v_PREV_CUSTOMER is assigned before v_IS_FIRST_CUSTOMER reads it, so it holds the current row's value, not the previous row's; comparing it with CUSTOMER_ID is always true or NULL. Translated literally.",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "AGG_BY_LOCATION_DAY",
+          "port": "GROSS_PROFIT_TOTAL",
+          "message": "decimal scale 0 is computed from ORDER_GROSS_PROFIT (decimal, scale 2); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "store_daily_kpis"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_ENRICHED",
+          "transformation": "JNR_ADD_LOCATION_INFO",
+          "port": "",
+          "message": "left join: all rows of sq_stg_locations1 (detail) are kept; rows of exp_store_kpis (master) without a match are dropped",
+          "model": "store_daily_kpis"
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "mapping": "m_FL_JS_MARTS_CORE",
+      "transformations": [
+        "SQ_STG_CUSTOMERS (Source Qualifier)",
+        "SQ_STG_ORDERS2 (Source Qualifier)",
+        "AGG_ORDERS_BY_CUSTOMER (Aggregator)",
+        "JNR_CUSTOMERS_ORDERS (Joiner)",
+        "EXP_CUSTOMER_METRICS (Expression)"
+      ],
+      "refs": [
+        "stg_customers",
+        "stg_orders"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "AGG_ORDERS_BY_CUSTOMER",
+          "port": "LIFETIME_SPEND_PRETAX",
+          "message": "decimal scale 2 is computed from SUBTOTAL (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customers"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "AGG_ORDERS_BY_CUSTOMER",
+          "port": "LIFETIME_TAX_PAID",
+          "message": "decimal scale 2 is computed from TAX_PAID (double, scale 0); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "customers"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "JNR_CUSTOMERS_ORDERS",
+          "port": "",
+          "message": "left join: all rows of agg_orders_by_customer (detail) are kept; rows of sq_stg_customers (master) without a match are dropped",
+          "model": "customers"
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "mapping": "m_FL_JS_MARTS_CORE",
+      "transformations": [
+        "SQ_STG_SUPPLIES2 (Source Qualifier)",
+        "AGG_SUPPLIES_BY_PRODUCT2 (Aggregator)",
+        "SQ_STG_ORDER_ITEMS1 (Source Qualifier)",
+        "SQ_STG_PRODUCTS2 (Source Qualifier)",
+        "JNR_ITEMS_PRODUCTS (Joiner)",
+        "JNR_ITEMS_SUPPLIES (Joiner)",
+        "AGG_ITEMS_BY_ORDER (Aggregator)",
+        "SQ_STG_ORDERS1 (Source Qualifier)",
+        "JNR_ORDERS_ITEMS_AGG (Joiner)",
+        "EXP_ORDERS_CALC (Expression)",
+        "SRT_BY_CUSTOMER (Sorter)",
+        "EXP_CUSTOMER_ORDER_NUM (Expression)"
+      ],
+      "refs": [
+        "stg_supplies",
+        "stg_order_items",
+        "stg_products",
+        "stg_orders"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "AGG_SUPPLIES_BY_PRODUCT2",
+          "port": "SUPPLY_COST_PER_PRODUCT",
+          "message": "decimal scale 0 is computed from SUPPLY_COST (decimal, scale 2); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "JNR_ITEMS_SUPPLIES",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product2 (detail) are kept; rows of jnr_items_products (master) without a match are dropped",
+          "model": "orders"
+        },
+        {
+          "level": "warning",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "AGG_ITEMS_BY_ORDER",
+          "port": "ORDER_ITEMS_SUBTOTAL",
+          "message": "decimal scale 0 is computed from PRODUCT_PRICE (decimal, scale 2); rounding at this port is not emulated (only the target cast rounds)",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "JNR_ORDERS_ITEMS_AGG",
+          "port": "",
+          "message": "left join: all rows of agg_items_by_order (detail) are kept; rows of sq_stg_orders1 (master) without a match are dropped",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "DIVISION_BY_ZERO",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "",
+          "port": "",
+          "message": "PowerCenter raises a row error on division by zero; the SQL does not (NULL or infinity, depending on the database settings)",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "SORTER_CASE_INSENSITIVE",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "SRT_BY_CUSTOMER",
+          "port": "",
+          "message": "'Case Sensitive = NO' is not emulated",
+          "model": "orders"
+        },
+        {
+          "level": "warning",
+          "code": "VAR_ASSIGNED_BEFORE_READ",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "v_ORDER_SEQUENCE",
+          "message": "v_PREV_CUSTOMER_ID is assigned before v_ORDER_SEQUENCE reads it, so it holds the current row's value, not the previous row's; comparing it with CUSTOMER_ID is always true or NULL. Translated literally.",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "ORDERING_TIES",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "EXP_CUSTOMER_ORDER_NUM",
+          "port": "",
+          "message": "state between rows follows the upstream Sorter keys; if they are not unique, the order among ties is arbitrary in PowerCenter and in SQL, and the window functions may break ties differently from each other",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "ORDERS",
+          "port": "SUBTOTAL",
+          "message": "decimal scale 2 receives EXP_CUSTOMER_ORDER_NUM.SUBTOTAL (double, scale 0); the target cast rounds it",
+          "model": "orders"
+        },
+        {
+          "level": "info",
+          "code": "PORT_SCALE_NARROWING",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "ORDERS",
+          "port": "TAX_PAID",
+          "message": "decimal scale 2 receives EXP_CUSTOMER_ORDER_NUM.TAX_PAID (double, scale 0); the target cast rounds it",
+          "model": "orders"
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "mapping": "m_FL_JS_MARTS_CORE",
+      "transformations": [
+        "SQ_STG_ORDER_ITEMS (Source Qualifier)",
+        "SQ_STG_ORDERS (Source Qualifier)",
+        "JNR_ORDER_ITEMS_ORDERS (Joiner)",
+        "SQ_STG_PRODUCTS1 (Source Qualifier)",
+        "JNR_ADD_PRODUCTS (Joiner)",
+        "SQ_STG_SUPPLIES1 (Source Qualifier)",
+        "SRT_SUPPLIES (Sorter)",
+        "AGG_SUPPLIES_BY_PRODUCT (Aggregator)",
+        "JNR_ADD_SUPPLY_COST (Joiner)",
+        "EXP_ORDER_ITEMS_CALC (Expression)"
+      ],
+      "refs": [
+        "stg_order_items",
+        "stg_orders",
+        "stg_products",
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": [
+        {
+          "level": "info",
+          "code": "OUTER_JOIN_DIRECTION",
+          "mapping": "m_FL_JS_MARTS_CORE",
+          "transformation": "JNR_ADD_SUPPLY_COST",
+          "port": "",
+          "message": "left join: all rows of agg_supplies_by_product (detail) are kept; rows of jnr_add_products (master) without a match are dropped",
+          "model": "order_items"
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "mapping": "m_FL_JS_MARTS_CORE",
+      "transformations": [
+        "SQ_STG_PRODUCTS (Source Qualifier)"
+      ],
+      "refs": [
+        "stg_products"
+      ],
+      "sources": [],
+      "issues": []
+    },
+    {
+      "name": "supplies",
+      "mapping": "m_FL_JS_MARTS_CORE",
+      "transformations": [
+        "SQ_STG_SUPPLIES (Source Qualifier)"
+      ],
+      "refs": [
+        "stg_supplies"
+      ],
+      "sources": [],
+      "issues": []
+    }
+  ],
+  "other_issues": []
+}
